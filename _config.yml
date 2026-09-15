@@ -12,7 +12,7 @@ site_theme               : "default" # Currently available options are "default"
 title                    : "Zhihao Tang"
 title_separator          : "-"
 name                     : &name "Zhihao Tang"
-description              : &description "PhD candidate at BUPT, focusing on multimodal medical large models."
+description              : &description "Zhihao Tang — trustworthy multimodal AI, computational pathology, and reliable language models."
 url                      : https://t-zhihao.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : t-zhihao/t-zhihao.github.io
@@ -25,7 +25,7 @@ author:
   avatar           : avatar.jpg
   name             : Zhihao Tang
   pronouns         : # example: "she/her"  
-  bio              : PhD candidate at Beijing University of Posts and Telecommunications. My research focuses on trustworthy multimodal AI for healthcare.
+  bio              : Research in trustworthy multimodal AI, computational pathology, and reliable language models.
   location         : Beijing, China
   employer         : Beijing University of Posts and Telecommunications
   uri              : # URL
@@ -186,6 +186,8 @@ exclude:
   - package.json*
   - Rakefile
   - README
+  - scripts/build-homepage.mjs
+  - scripts/preview-homepage.mjs
   - tmp
   - vendor
 keep_files:

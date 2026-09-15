@@ -1,4 +1,53 @@
-# Academic Pages
+# Zhihao Tang · Academic homepage
+
+**Live site:** [t-zhihao.github.io](https://t-zhihao.github.io/)
+
+**Academic CV:** [t-zhihao.github.io/cv.html](https://t-zhihao.github.io/cv.html)
+
+A minimal academic homepage in English and Chinese, with research interests, selected publications, experience, education, and contact links. The page uses local assets and system fonts. Content remains readable without JavaScript; JavaScript adds language switching, publication filters, and BibTeX copying.
+
+## 更新内容
+
+1. 编辑 [`_data/homepage.json`](_data/homepage.json)：简介、研究方向、论文、经历和荣誉都维护在这里。
+2. 在仓库根目录运行：
+
+   ```sh
+   npm run build:homepage
+   npm run preview:homepage
+   ```
+
+3. 打开 `http://127.0.0.1:4321`，检查中英文、手机布局和论文链接。
+4. 提交数据、生成的 `index.html` / `cv.html` 及相关改动，推送到 `master`。
+
+构建及预览脚本仅使用 Node.js 内置模块，不需要安装 npm 依赖。GitHub Pages 不会自动运行 Node 构建脚本，因此修改数据后需要先重新生成 HTML。生成脚本也会维护旧主页、论文列表和简历入口的跳转。
+
+每篇论文保存完整标题、作者顺序、正式会议或期刊、年份、可核实的外链和中英文简介。仅在出版记录明确支持时标注共同一作。缺少公开 PDF 或代码的论文不显示相应链接。BibTeX 根据同一份元数据生成。
+
+### 照片与样式
+
+- 肖像：[`assets/homepage/portrait.jpg`](assets/homepage/portrait.jpg)
+- 样式：[`assets/homepage/site.css`](assets/homepage/site.css)
+- 页面交互：[`assets/homepage/site.js`](assets/homepage/site.js)
+- HTML 生成器：[`scripts/build-homepage.mjs`](scripts/build-homepage.mjs)
+
+公开简历由相同数据生成，可在 `/cv.html` 切换语言、打印或保存为 PDF。原始申请表、证件、私人联系方式和未公开稿件不属于本站内容。
+
+## GitHub Pages 发布
+
+沿用现有 **Deploy from a branch → `master` → `/ (root)`** 配置及 GitHub 提供的 HTTPS 域名。首页是预生成的静态 HTML；原有 Jekyll 仍负责旧页面、兼容跳转和 sitemap。
+
+| 原入口 | 当前入口 |
+| --- | --- |
+| `/about/`、`/about.html` | `/` |
+| `/publications/` | `/#publications` |
+| `/cv/`、`/resume` | `/cv.html` |
+| `/cv-json/`、`/resume-json` | `/cv.html` |
+
+本仓库最初基于 [Academic Pages](https://github.com/academicpages/academicpages.github.io)。原有主题文件和历史内容保留，新主页在 `assets/homepage/` 中使用独立样式。
+
+<details>
+<summary>Original Academic Pages template documentation</summary>
+
 **Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
 
 ![Academic Pages template example](images/homepage.png "Academic Pages template example")
@@ -94,3 +143,4 @@ Unfortunately, one logistical issue with a template theme like Academic Pages th
 [![GitHub stars](https://img.shields.io/github/stars/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io)
 [![GitHub forks](https://img.shields.io/github/forks/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/fork)
 </div>
+</details>

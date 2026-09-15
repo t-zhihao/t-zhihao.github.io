@@ -10,6 +10,10 @@ author_profile: true
 A list of all the posts and pages found on the site. For you robots out there, there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
 
 <h2>Pages</h2>
+<ul>
+  <li><a href="{{ base_path }}/">Zhihao Tang — Homepage</a></li>
+  <li><a href="{{ base_path }}/cv.html">Academic CV</a></li>
+</ul>
 {% for post in site.pages %}
   {% include archive-single.html %}
 {% endfor %}
