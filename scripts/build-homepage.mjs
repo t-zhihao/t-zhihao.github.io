@@ -39,14 +39,30 @@ function bibtex(paper) {
   return `@${journal ? 'article' : 'inproceedings'}{${paper.id},\n${Object.entries(fields).map(([key, value]) => `  ${key} = {${value}}`).join(',\n')}\n}`;
 }
 function authors(paper) {
-  return paper.authors.map(name => `${name === profile.name ? `<strong>${esc(name)}</strong>` : esc(name)}${paper.equal_contribution_authors?.includes(name) ? '<sup>*</sup>' : ''}`).join(', ');
+  return paper.authors.map(name => `${name === profile.name ? `<strong>${esc(name)}</strong>` : esc(name)}${paper.equal_contribution_authors?.includes(name) ? '<sup>*</sup>' : ''}${paper.corresponding_authors?.includes(name) ? '<sup>†</sup>' : ''}`).join(', ');
 }
+function authorRole(paper) {
+  const roles = [];
+  if (paper.equal_contribution_authors?.includes(profile.name)) {
+    roles.push(pair('Co-first author', '共同第一作者'));
+  } else if (paper.first_student_author === profile.name) {
+    roles.push(pair('First student author', '第一学生作者'));
+  } else if (paper.authors[0] === profile.name) {
+    roles.push(pair('First author', '第一作者'));
+  }
+  if (paper.corresponding_authors?.includes(profile.name)) {
+    roles.push(pair('Corresponding author', '通讯作者'));
+  }
+  return roles.length ? `<p class="author-role">${roles.map(role => `<span class="author-role-label">${role}</span>`).join(' ')}</p>` : '';
+}
+const authorLegend = () => `<p class="author-legend">${pair('Roles refer to Zhihao Tang. * Equal contribution; † Corresponding author.', '角色标签指唐志豪。* 共同第一作者；† 通讯作者。')}</p>`;
 function publication(paper, compact = false) {
   const citationId = `citation-${paper.id}`;
   return `<li class="publication" data-category="${esc(paper.category)}" id="${esc(paper.id)}">
     <div class="venue">${esc(paper.venue)}<span class="venue-year">${paper.year}</span></div>
     <div class="publication-body">
       <h3>${external(paper.paper_url, esc(paper.title))}</h3>
+      ${authorRole(paper)}
       <p class="authors">${authors(paper)}</p>
       ${compact ? '' : `<p class="paper-summary">${text(paper.description)}</p>
       <div class="paper-links">
@@ -147,7 +163,7 @@ const html = `<!doctype html>
           <span class="publication-count"><span data-publication-count>${profile.publications.length}</span> ${pair('papers', '篇论文')}</span>
         </div>
         <ol class="publication-list">${profile.publications.map(paper => publication(paper)).join('\n')}</ol>
-        <p class="author-legend">${pair('* Equal contribution.', '* 共同第一作者。')}</p>
+        ${authorLegend()}
       </section>
       <section class="section" id="experience" aria-labelledby="experience-heading">
         <div class="section-heading"><h2 id="experience-heading">${pair('Research experience', '研究经历')}</h2></div>
@@ -184,7 +200,7 @@ const cv = `<!doctype html>
     <section><h2>${pair('Research interests', '研究兴趣')}</h2><div class="bio"><p>${text(profile.bio[0])}</p></div></section>
     <section><h2>${pair('Education', '教育经历')}</h2>${timeline(profile.education, true)}</section>
     <section><h2>${pair('Research experience', '研究经历')}</h2>${timeline(profile.experience)}</section>
-    <section class="cv-publications"><h2>${pair('Selected publications', '代表论文')}</h2><ol class="publication-list">${profile.publications.map(paper => publication(paper, true)).join('\n')}</ol><p class="author-legend">${pair('* Equal contribution.', '* 共同第一作者。')}</p></section>
+    <section class="cv-publications"><h2>${pair('Selected publications', '代表论文')}</h2><ol class="publication-list">${profile.publications.map(paper => publication(paper, true)).join('\n')}</ol>${authorLegend()}</section>
     <section><h2>${pair('Selected honors', '部分荣誉')}</h2>${honors}</section>
   </main>
 </body></html>

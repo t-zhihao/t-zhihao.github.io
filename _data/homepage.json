@@ -6,7 +6,7 @@
   "scholar": "https://scholar.google.com/citations?user=B_juCo4AAAAJ",
   "github": "https://github.com/t-zhihao",
   "linkedin": "https://www.linkedin.com/in/zh-tang",
-  "updated": "2026-09-15",
+  "updated": "2026-09-16",
   "focus": {
     "en": "Trustworthy multimodal AI",
     "zh": "可信多模态人工智能"
@@ -59,6 +59,11 @@
   "publications": [
     {
       "id": "gtpo-2026",
+      "corresponding_authors": [
+        "Zhihao Tang",
+        "Haihua Yang"
+      ],
+      "authorship_source": "https://arxiv.org/pdf/2508.04349v6",
       "title": "GTPO and GRPO-S: Token and Sequence-Level Reward Shaping with Policy Entropy",
       "authors": [
         "Hongze Tan",
@@ -120,6 +125,10 @@
     },
     {
       "id": "halludet-2026",
+      "corresponding_authors": [
+        "Zhihao Tang"
+      ],
+      "authorship_source": "https://arxiv.org/pdf/2510.11529v2",
       "title": "Hallucination Detection via Internal States and Structured Reasoning Consistency in Large Language Models",
       "authors": [
         "Yusheng Song",
@@ -148,6 +157,8 @@
     },
     {
       "id": "pathokd-2025",
+      "first_student_author": "Zhihao Tang",
+      "authorship_note": "First student author, confirmed by Zhihao Tang on 2026-09-16; the published author order is preserved.",
       "title": "Curriculum Hierarchical Knowledge Distillation for Bias-Free Survival Prediction",
       "authors": [
         "Chaozhuo Li",
