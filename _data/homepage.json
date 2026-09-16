@@ -14,11 +14,11 @@
   "bio": [
     {
       "en": "I study how to make multimodal AI more reliable in complex medical settings. My work connects computational pathology, generative medical imaging, and the evaluation and alignment of large language models.",
-      "zh": "我的研究关注复杂医疗场景下多模态人工智能的可靠性，涵盖计算病理、生成式医学影像，以及大语言模型的评估与对齐。"
+      "zh": "研究方向为可信多模态人工智能，关注医疗场景中的模型可靠性，主要涉及计算病理、生成式医学影像，以及大语言模型的评估与对齐。"
     },
     {
       "en": "My doctoral research at Beijing University of Posts and Telecommunications (BUPT), advised by Prof. Xi Zhang, focuses on trustworthy analysis of digital pathology images. I also have research experience at ByteDance, the Beijing Academy of Artificial Intelligence (BAAI), and JD.com.",
-      "zh": "我在北京邮电大学开展博士阶段研究，导师为张熙教授，研究主题是数字病理图像的可信分析。此外，我曾在字节跳动、北京智源人工智能研究院和京东参与人工智能相关研究。"
+      "zh": "博士阶段师从北京邮电大学张熙教授，主要研究数字病理图像的可信分析。曾在字节跳动、北京智源人工智能研究院和京东从事人工智能相关研究。"
     }
   ],
   "research": [
@@ -26,22 +26,22 @@
       "id": "reliability",
       "title": {
         "en": "Reliable language models",
-        "zh": "语言模型可靠性"
+        "zh": "大语言模型可靠性"
       },
       "description": {
         "en": "Understanding hallucinations and improving reasoning through evaluation and reinforcement learning.",
-        "zh": "通过评估与强化学习理解模型幻觉，提升推理过程的可靠性。"
+        "zh": "研究语言模型幻觉，结合评估与强化学习提升推理可靠性。"
       }
     },
     {
       "id": "generation",
       "title": {
         "en": "Generative medical AI",
-        "zh": "生成式医学人工智能"
+        "zh": "生成式医学影像"
       },
       "description": {
         "en": "Using diffusion models and language guidance to model medical images and disease progression.",
-        "zh": "结合扩散模型与语言引导，对医学影像和疾病进展进行建模。"
+        "zh": "结合扩散模型与语言引导，开展医学影像生成与疾病进展建模。"
       }
     },
     {
@@ -52,7 +52,7 @@
       },
       "description": {
         "en": "Learning from whole slide images with an emphasis on uncertainty, interpretability, and uneven slide data.",
-        "zh": "面向全切片图像开展学习，关注不确定性、可解释性与切片数据不均衡问题。"
+        "zh": "围绕全切片病理图像分析，研究不确定性估计、模型可解释性及切片数据量不均衡问题。"
       }
     }
   ],
@@ -93,7 +93,7 @@
       "category": "language",
       "description": {
         "en": "Uses policy entropy to shape rewards at the token and sequence levels for language-model reasoning.",
-        "zh": "利用策略熵在词元和序列层面调整奖励信号，改进语言模型推理训练。"
+        "zh": "基于策略熵设计词元级与序列级奖励，改进大语言模型的推理训练。"
       }
     },
     {
@@ -120,7 +120,7 @@
       "category": "medical",
       "description": {
         "en": "Uses language-guided diffusion to generate future brain MRI representations for predicting MCI progression.",
-        "zh": "通过语言引导的扩散模型生成未来脑部 MRI 表征，辅助预测轻度认知障碍的进展。"
+        "zh": "利用语言引导的扩散模型生成未来脑部 MRI 表征，预测轻度认知障碍的进展。"
       }
     },
     {
@@ -152,7 +152,7 @@
       "category": "language",
       "description": {
         "en": "Connects internal model states with structured reasoning consistency to detect hallucinations.",
-        "zh": "结合模型内部状态与结构化推理一致性，检测事实性与推理性幻觉。"
+        "zh": "结合模型内部状态与结构化推理的一致性，检测大语言模型的事实性和推理性幻觉。"
       }
     },
     {
@@ -183,7 +183,7 @@
       "category": "medical",
       "description": {
         "en": "Transfers knowledge to reduce prediction-performance gaps between patients with different amounts of slide data.",
-        "zh": "通过知识迁移，缩小不同切片数据量患者之间的预测表现差距。"
+        "zh": "通过知识蒸馏，缓解患者间切片数据量不均衡导致的生存预测偏差。"
       }
     },
     {
@@ -210,11 +210,15 @@
       "category": "medical",
       "description": {
         "en": "Generates pathology-slide representations to support survival prediction when slide data are limited.",
-        "zh": "生成病理切片表征，为切片数据有限的患者提供生存预测支持。"
+        "zh": "通过生成病理切片表征，改善切片数据不足时的生存预测。"
       }
     },
     {
       "id": "ctusurv-2025",
+      "author_role_label": {
+        "en": "First author",
+        "zh": "第一作者"
+      },
       "title": "CTUSurv: A Cell-Aware Transformer-Based Network With Uncertainty for Survival Prediction Using Whole Slide Images",
       "authors": [
         "Zhihao Tang",
@@ -247,7 +251,7 @@
       "category": "medical",
       "description": {
         "en": "Models cells and their tissue context, with uncertainty estimates for pathology-based survival prediction.",
-        "zh": "联合建模细胞及其组织环境，并为病理生存预测提供不确定性估计。"
+        "zh": "联合建模细胞特征与组织上下文，开展生存预测与不确定性估计。"
       }
     },
     {
@@ -286,7 +290,7 @@
       "category": "medical",
       "description": {
         "en": "Combines visual explanations and uncertainty estimation for interpretable survival prediction.",
-        "zh": "将可视化解释与不确定性估计结合，提升生存预测的可解释性。"
+        "zh": "结合可视化解释与不确定性估计，提升生存预测的可解释性。"
       }
     }
   ],
@@ -298,12 +302,12 @@
       },
       "role": {
         "en": "Research internship · TGT Talent Program",
-        "zh": "科研实习 · TGT 顶尖青年技术天才计划"
+        "zh": "科研实习生 · TGT 顶尖青年技术天才计划"
       },
       "date": "2026",
       "description": {
         "en": "Reliability evaluation and safety of multimodal medical models.",
-        "zh": "多模态医疗模型的可信评估与安全研究。"
+        "zh": "多模态医疗模型的可信评估与安全研究"
       }
     },
     {
@@ -313,13 +317,12 @@
       },
       "role": {
         "en": "AI Safety Research Intern",
-        "zh": "AI 安全科研实习生"
+        "zh": "人工智能安全研究实习生"
       },
-      "date": "Jan – Mar 2026",
-      "dateZh": "2026.01 – 2026.03",
+      "date": "2026",
       "description": {
         "en": "Safety evaluation of protein foundation models.",
-        "zh": "蛋白质基础模型的安全评估。"
+        "zh": "蛋白质基础模型的安全评估"
       }
     },
     {
@@ -329,13 +332,12 @@
       },
       "role": {
         "en": "Research internship · Cybersecurity Institute",
-        "zh": "科研实习 · 网络安全研究所"
+        "zh": "科研实习生 · 网络安全研究所"
       },
-      "date": "Oct – Dec 2025",
-      "dateZh": "2025.10 – 2025.12",
+      "date": "2025",
       "description": {
         "en": "AI safety evaluation and governance research.",
-        "zh": "人工智能安全评测与治理研究。"
+        "zh": "人工智能安全评测与治理研究"
       }
     },
     {
@@ -347,11 +349,10 @@
         "en": "Multimodal AI Intern · Jindouyun Talent Program",
         "zh": "多模态算法实习生 · 筋斗云人才计划"
       },
-      "date": "Jul – Sep 2025",
-      "dateZh": "2025.07 – 2025.09",
+      "date": "2025",
       "description": {
         "en": "Hallucination mitigation and alignment of multimodal language models.",
-        "zh": "多模态大语言模型的幻觉抑制与对齐。"
+        "zh": "多模态大语言模型的幻觉抑制与对齐"
       }
     }
   ],
@@ -363,13 +364,13 @@
       },
       "degree": {
         "en": "Graduate research · Cyberspace Security",
-        "zh": "硕博阶段研究 · 网络空间安全"
+        "zh": "网络空间安全 · 硕博连读"
       },
       "date": "Entered 2020",
       "dateZh": "2020 年入学",
       "detail": {
         "en": "Master’s–Ph.D. track · Advisor: Prof. Xi Zhang",
-        "zh": "硕博连读 · 导师：张熙教授"
+        "zh": "导师：张熙教授"
       }
     },
     {
@@ -379,7 +380,7 @@
       },
       "degree": {
         "en": "B.Eng. in Network Engineering",
-        "zh": "工学学士 · 网络工程"
+        "zh": "网络工程 · 工学学士"
       },
       "date": "2016 – 2020",
       "detail": {

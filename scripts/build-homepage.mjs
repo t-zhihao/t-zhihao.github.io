@@ -1,9 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const profile = JSON.parse(await readFile(path.join(root, '_data/homepage.json'), 'utf8'));
+const styleVersion = createHash('sha256').update(await readFile(path.join(root, 'assets/homepage/site.css'))).digest('hex').slice(0, 12);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 const text = value => typeof value === 'string' ? esc(value) : `<span data-lang="en" lang="en">${esc(value.en)}</span><span data-lang="zh" lang="zh-CN">${esc(value.zh)}</span>`;
 const pair = (en, zh) => text({en, zh});
@@ -43,7 +45,9 @@ function authors(paper) {
 }
 function authorRole(paper) {
   const roles = [];
-  if (paper.equal_contribution_authors?.includes(profile.name)) {
+  if (paper.author_role_label) {
+    roles.push(text(paper.author_role_label));
+  } else if (paper.equal_contribution_authors?.includes(profile.name)) {
     roles.push(pair('Co-first author', '共同第一作者'));
   } else if (paper.first_student_author === profile.name) {
     roles.push(pair('First student author', '第一学生作者'));
@@ -55,7 +59,7 @@ function authorRole(paper) {
   }
   return roles.length ? `<p class="author-role">${roles.map(role => `<span class="author-role-label">${role}</span>`).join(' ')}</p>` : '';
 }
-const authorLegend = () => `<p class="author-legend">${pair('Roles refer to Zhihao Tang. * Equal contribution; † Corresponding author.', '角色标签指唐志豪。* 共同第一作者；† 通讯作者。')}</p>`;
+const authorLegend = () => `<p class="author-legend">${pair('Roles refer to Zhihao Tang. * Equal contribution; † Corresponding author.', '加粗为本人姓名；* 表示同等贡献；† 表示通讯作者。')}</p>`;
 function publication(paper, compact = false) {
   const citationId = `citation-${paper.id}`;
   return `<li class="publication" data-category="${esc(paper.category)}" id="${esc(paper.id)}">
@@ -105,7 +109,7 @@ function head(cv = false) {
   <meta property="og:image" content="${profile.siteUrl}/assets/homepage/portrait.jpg">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/assets/homepage/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/homepage/site.css">
+  <link rel="stylesheet" href="/assets/homepage/site.css?v=${styleVersion}">
   <script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>
   <script defer src="/assets/homepage/site.js"></script>`;
 }
@@ -120,7 +124,7 @@ const html = `<!doctype html>
       <a class="wordmark" href="/" aria-label="Zhihao Tang home">Zhihao Tang<span>.</span></a>
       <div class="header-right">
         <nav class="navigation" aria-label="Main navigation" data-label-en="Main navigation" data-label-zh="主导航">
-          <a href="#about">${pair('About', '关于')}</a><a href="#publications">${pair('Publications', '论文')}</a><a href="#experience">${pair('Experience', '经历')}</a>
+          <a href="#about">${pair('About', '简介')}</a><a href="#publications">${pair('Publications', '论文')}</a><a href="#experience">${pair('Experience', '经历')}</a>
         </nav>
         <div class="language-switch" role="group" aria-label="Language / 语言">
           <button type="button" data-set-language="en" aria-pressed="true" aria-label="View in English">EN</button>
@@ -143,12 +147,12 @@ const html = `<!doctype html>
         ${external(profile.linkedin, `${icon('linkedin')}LinkedIn`)}
         <a class="cv-link" href="/cv.html">${icon('document')}${pair('Curriculum vitae', '学术简历')}${arrow}</a>
       </div>
-      <p class="profile-note">${pair('Reliable models. Meaningful applications.', '可靠的模型，有意义的应用。')}</p>
+      <p class="profile-note">${pair('Reliable models. Meaningful applications.', '关注模型可靠性与实际应用。')}</p>
     </aside>
     <main id="main">
       <section class="section intro" id="about" aria-labelledby="about-heading">
-        <p class="eyebrow">${pair('Research / About', '研究 / 关于我')}</p>
-        <h2 id="about-heading"><span data-lang="en" lang="en">Towards <em>trustworthy</em><br>multimodal intelligence.</span><span data-lang="zh" lang="zh-CN">探索<em>可信赖的</em><br>多模态智能。</span></h2>
+        <p class="eyebrow">${pair('Research / About', '个人简介')}</p>
+        <h2 id="about-heading"><span data-lang="en" lang="en">Towards <em>trustworthy</em><br>multimodal intelligence.</span><span data-lang="zh" lang="zh-CN"><em>可信</em>多模态智能</span></h2>
         <div class="bio">${profile.bio.map(paragraph => `<p>${text(paragraph)}</p>`).join('')}</div>
         <ul class="research-list">${profile.research.map(area => `<li><h3>${text(area.title)}</h3><p>${text(area.description)}</p></li>`).join('')}</ul>
       </section>
@@ -166,7 +170,7 @@ const html = `<!doctype html>
         ${authorLegend()}
       </section>
       <section class="section" id="experience" aria-labelledby="experience-heading">
-        <div class="section-heading"><h2 id="experience-heading">${pair('Research experience', '研究经历')}</h2></div>
+        <div class="section-heading"><h2 id="experience-heading">${pair('Research experience', '实习经历')}</h2></div>
         ${timeline(profile.experience)}
       </section>
       <section class="section" id="education" aria-labelledby="education-heading">
@@ -174,12 +178,12 @@ const html = `<!doctype html>
         ${timeline(profile.education, true)}
       </section>
       <section class="section" id="honors" aria-labelledby="honors-heading">
-        <div class="section-heading"><h2 id="honors-heading">${pair('Selected honors', '部分荣誉')}</h2></div>
+        <div class="section-heading"><h2 id="honors-heading">${pair('Selected honors', '奖励与荣誉')}</h2></div>
         ${honors}
       </section>
       <section class="section contact" id="contact" aria-labelledby="contact-heading">
         <div class="section-heading"><h2 id="contact-heading">${pair('Get in touch', '联系我')}</h2></div>
-        <p>${pair('For research conversations and collaborations, please feel free to email me.', '欢迎通过邮件交流研究想法与合作机会。')}</p>
+        <p>${pair('For research conversations and collaborations, please feel free to email me.', '欢迎来信交流研究、探讨合作。')}</p>
         <a class="contact-email" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
       </section>
     </main>
@@ -195,13 +199,13 @@ const cv = `<!doctype html>
 <body class="cv-body">
   <main class="cv-page">
     <nav class="cv-actions" aria-label="CV actions"><a href="/">← ${pair('Back to homepage', '返回主页')}</a><button type="button" data-print>${pair('Print / Save PDF', '打印 / 保存 PDF')}</button><div class="language-switch" role="group" aria-label="Language / 语言"><button type="button" data-set-language="en" aria-pressed="true">EN</button><button type="button" data-set-language="zh" aria-pressed="false">中</button></div></nav>
-    <h1>${esc(profile.name)} <span lang="zh-CN">${esc(profile.nameZh)}</span></h1>
+    <h1><span data-lang="en" lang="en">${esc(profile.name)}<span class="cv-name-secondary" lang="zh-CN">${esc(profile.nameZh)}</span></span><span data-lang="zh" lang="zh-CN">${esc(profile.nameZh)}<span class="cv-name-secondary" lang="en">${esc(profile.name)}</span></span></h1>
     <div class="cv-contact"><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> &nbsp; · &nbsp; <a href="${profile.siteUrl}">t-zhihao.github.io</a> &nbsp; · &nbsp; ${external(profile.scholar, 'Google Scholar')}</div>
-    <section><h2>${pair('Research interests', '研究兴趣')}</h2><div class="bio"><p>${text(profile.bio[0])}</p></div></section>
+    <section><h2>${pair('Research interests', '研究方向')}</h2><div class="bio"><p>${text(profile.bio[0])}</p></div></section>
     <section><h2>${pair('Education', '教育经历')}</h2>${timeline(profile.education, true)}</section>
-    <section><h2>${pair('Research experience', '研究经历')}</h2>${timeline(profile.experience)}</section>
+    <section><h2>${pair('Research experience', '实习经历')}</h2>${timeline(profile.experience)}</section>
     <section class="cv-publications"><h2>${pair('Selected publications', '代表论文')}</h2><ol class="publication-list">${profile.publications.map(paper => publication(paper, true)).join('\n')}</ol>${authorLegend()}</section>
-    <section><h2>${pair('Selected honors', '部分荣誉')}</h2>${honors}</section>
+    <section><h2>${pair('Selected honors', '奖励与荣誉')}</h2>${honors}</section>
   </main>
 </body></html>
 `;
