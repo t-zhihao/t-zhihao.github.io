@@ -89,7 +89,7 @@ const timeline = (items, education = false) => `<div class="timeline">${items.ma
   <p class="role">${text(education ? item.degree : item.role)}</p>
   <p class="detail">${text(education ? item.detail : item.description)}</p>
 </div>`).join('\n')}</div>`;
-const honors = `<ul class="honors">${profile.honors.map(honor => `<li><time>${esc(honor.year)}</time><span>${text(honor.title)}</span></li>`).join('')}</ul>`;
+const honors = `<ul class="honors">${profile.honors.map(honor => `<li>${honor.year ? `<time>${esc(honor.year)}</time>` : ''}<span>${text(honor.title)}</span></li>`).join('')}</ul>`;
 const description = 'Zhihao Tang — research in trustworthy multimodal AI, computational pathology, generative medical imaging, and reliable language models.';
 function head(cv = false) {
   const canonical = `${profile.siteUrl}${cv ? '/cv.html' : '/'}`;
