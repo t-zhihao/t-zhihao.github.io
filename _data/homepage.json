@@ -7,53 +7,26 @@
   "github": "https://github.com/t-zhihao",
   "linkedin": "https://www.linkedin.com/in/zh-tang",
   "updated": "2026-09-16",
-  "focus": {
-    "en": "Trustworthy multimodal AI",
-    "zh": "可信多模态人工智能"
-  },
+  "focus": "Trustworthy multimodal AI",
   "bio": [
-    {
-      "en": "I study how to make multimodal AI more reliable in complex medical settings. My work connects computational pathology, generative medical imaging, and the evaluation and alignment of large language models.",
-      "zh": "研究方向为可信多模态人工智能，关注医疗场景中的模型可靠性，主要涉及计算病理、生成式医学影像，以及大语言模型的评估与对齐。"
-    },
-    {
-      "en": "My doctoral research at Beijing University of Posts and Telecommunications (BUPT), advised by Prof. Xi Zhang, focuses on trustworthy analysis of digital pathology images. I also have research experience at ByteDance, the Beijing Academy of Artificial Intelligence (BAAI), and JD.com.",
-      "zh": "博士阶段师从北京邮电大学张熙教授，主要研究数字病理图像的可信分析。曾在字节跳动、北京智源人工智能研究院和京东从事人工智能相关研究。"
-    }
+    "I study how to make multimodal AI more reliable in complex medical settings. My work connects computational pathology, generative medical imaging, and the evaluation and alignment of large language models.",
+    "My doctoral research at Beijing University of Posts and Telecommunications (BUPT), advised by Prof. Xi Zhang, focuses on trustworthy analysis of digital pathology images. I also have research experience at ByteDance, the Beijing Academy of Artificial Intelligence (BAAI), and JD.com."
   ],
   "research": [
     {
       "id": "reliability",
-      "title": {
-        "en": "Reliable language models",
-        "zh": "大语言模型可靠性"
-      },
-      "description": {
-        "en": "Understanding hallucinations and improving reasoning through evaluation and reinforcement learning.",
-        "zh": "研究语言模型幻觉，结合评估与强化学习提升推理可靠性。"
-      }
+      "title": "Reliable language models",
+      "description": "Understanding hallucinations and improving reasoning through evaluation and reinforcement learning."
     },
     {
       "id": "generation",
-      "title": {
-        "en": "Generative medical AI",
-        "zh": "生成式医学影像"
-      },
-      "description": {
-        "en": "Using diffusion models and language guidance to model medical images and disease progression.",
-        "zh": "结合扩散模型与语言引导，开展医学影像生成与疾病进展建模。"
-      }
+      "title": "Generative medical AI",
+      "description": "Using diffusion models and language guidance to model medical images and disease progression."
     },
     {
       "id": "pathology",
-      "title": {
-        "en": "Computational pathology",
-        "zh": "计算病理"
-      },
-      "description": {
-        "en": "Learning from whole slide images with an emphasis on uncertainty, interpretability, and uneven slide data.",
-        "zh": "围绕全切片病理图像分析，研究不确定性估计、模型可解释性及切片数据量不均衡问题。"
-      }
+      "title": "Computational pathology",
+      "description": "Learning from whole slide images with an emphasis on uncertainty, interpretability, and uneven slide data."
     }
   ],
   "publications": [
@@ -91,10 +64,7 @@
         "https://arxiv.org/abs/2508.04349"
       ],
       "category": "language",
-      "description": {
-        "en": "Uses policy entropy to shape rewards at the token and sequence levels for language-model reasoning.",
-        "zh": "基于策略熵设计词元级与序列级奖励，改进大语言模型的推理训练。"
-      }
+      "description": "Uses policy entropy to shape rewards at the token and sequence levels for language-model reasoning."
     },
     {
       "id": "mci-diff-2026",
@@ -118,10 +88,7 @@
         "https://arxiv.org/abs/2506.05428"
       ],
       "category": "medical",
-      "description": {
-        "en": "Uses language-guided diffusion to generate future brain MRI representations for predicting MCI progression.",
-        "zh": "利用语言引导的扩散模型生成未来脑部 MRI 表征，预测轻度认知障碍的进展。"
-      }
+      "description": "Uses language-guided diffusion to generate future brain MRI representations for predicting MCI progression."
     },
     {
       "id": "halludet-2026",
@@ -150,10 +117,7 @@
         "https://github.com/peach918/HalluDet"
       ],
       "category": "language",
-      "description": {
-        "en": "Connects internal model states with structured reasoning consistency to detect hallucinations.",
-        "zh": "结合模型内部状态与结构化推理的一致性，检测大语言模型的事实性和推理性幻觉。"
-      }
+      "description": "Connects internal model states with structured reasoning consistency to detect hallucinations."
     },
     {
       "id": "pathokd-2025",
@@ -181,10 +145,7 @@
         "https://www.ijcai.org/proceedings/2025/0149.pdf"
       ],
       "category": "medical",
-      "description": {
-        "en": "Transfers knowledge to reduce prediction-performance gaps between patients with different amounts of slide data.",
-        "zh": "通过知识蒸馏，缓解患者间切片数据量不均衡导致的生存预测偏差。"
-      }
+      "description": "Transfers knowledge to reduce prediction-performance gaps between patients with different amounts of slide data."
     },
     {
       "id": "wsi-diffusion-2025",
@@ -208,17 +169,11 @@
         "https://ojs.aaai.org/index.php/AAAI/article/view/32788"
       ],
       "category": "medical",
-      "description": {
-        "en": "Generates pathology-slide representations to support survival prediction when slide data are limited.",
-        "zh": "通过生成病理切片表征，改善切片数据不足时的生存预测。"
-      }
+      "description": "Generates pathology-slide representations to support survival prediction when slide data are limited."
     },
     {
       "id": "ctusurv-2025",
-      "author_role_label": {
-        "en": "First author",
-        "zh": "第一作者"
-      },
+      "author_role_label": "First author",
       "title": "CTUSurv: A Cell-Aware Transformer-Based Network With Uncertainty for Survival Prediction Using Whole Slide Images",
       "authors": [
         "Zhihao Tang",
@@ -249,10 +204,7 @@
         "https://doi.org/10.1109/TMI.2025.3526848"
       ],
       "category": "medical",
-      "description": {
-        "en": "Models cells and their tissue context, with uncertainty estimates for pathology-based survival prediction.",
-        "zh": "联合建模细胞特征与组织上下文，开展生存预测与不确定性估计。"
-      }
+      "description": "Models cells and their tissue context, with uncertainty estimates for pathology-based survival prediction."
     },
     {
       "id": "esaut-2023",
@@ -288,121 +240,58 @@
         "https://doi.org/10.1016/j.compmedimag.2023.102302"
       ],
       "category": "medical",
-      "description": {
-        "en": "Combines visual explanations and uncertainty estimation for interpretable survival prediction.",
-        "zh": "结合可视化解释与不确定性估计，提升生存预测的可解释性。"
-      }
+      "description": "Combines visual explanations and uncertainty estimation for interpretable survival prediction.",
+      "author_role_label": "First author"
     }
   ],
   "experience": [
     {
-      "organization": {
-        "en": "JD.com",
-        "zh": "京东"
-      },
-      "role": {
-        "en": "Research internship · TGT Talent Program",
-        "zh": "科研实习生 · TGT 顶尖青年技术天才计划"
-      },
+      "organization": "JD.com",
+      "role": "Research internship · TGT Talent Program",
       "date": "2026",
-      "description": {
-        "en": "Reliability evaluation and safety of multimodal medical models.",
-        "zh": "多模态医疗模型的可信评估与安全研究"
-      }
+      "description": "Reliability evaluation and safety of multimodal medical models."
     },
     {
-      "organization": {
-        "en": "Beijing Academy of Artificial Intelligence",
-        "zh": "北京智源人工智能研究院"
-      },
-      "role": {
-        "en": "AI Safety Research Intern",
-        "zh": "人工智能安全研究实习生"
-      },
+      "organization": "Beijing Academy of Artificial Intelligence",
+      "role": "AI Safety Research Intern",
       "date": "2026",
-      "description": {
-        "en": "Safety evaluation of protein foundation models.",
-        "zh": "蛋白质基础模型的安全评估"
-      }
+      "description": "Safety evaluation of protein foundation models."
     },
     {
-      "organization": {
-        "en": "CCID Think Tank",
-        "zh": "赛迪智库"
-      },
-      "role": {
-        "en": "Research internship · Cybersecurity Institute",
-        "zh": "科研实习生 · 网络安全研究所"
-      },
+      "organization": "CCID Think Tank",
+      "role": "Research internship · Cybersecurity Institute",
       "date": "2025",
-      "description": {
-        "en": "AI safety evaluation and governance research.",
-        "zh": "人工智能安全评测与治理研究"
-      }
+      "description": "AI safety evaluation and governance research."
     },
     {
-      "organization": {
-        "en": "ByteDance",
-        "zh": "字节跳动"
-      },
-      "role": {
-        "en": "Multimodal AI Intern · Jindouyun Talent Program",
-        "zh": "多模态算法实习生 · 筋斗云人才计划"
-      },
+      "organization": "ByteDance",
+      "role": "Multimodal AI Intern · Jindouyun Talent Program",
       "date": "2025",
-      "description": {
-        "en": "Hallucination mitigation and alignment of multimodal language models.",
-        "zh": "多模态大语言模型的幻觉抑制与对齐"
-      }
+      "description": "Hallucination mitigation and alignment of multimodal language models."
     }
   ],
   "education": [
     {
-      "institution": {
-        "en": "Beijing University of Posts and Telecommunications",
-        "zh": "北京邮电大学"
-      },
-      "degree": {
-        "en": "Graduate research · Cyberspace Security",
-        "zh": "网络空间安全 · 硕博连读"
-      },
+      "institution": "Beijing University of Posts and Telecommunications",
+      "degree": "Graduate research · Cyberspace Security",
       "date": "Entered 2020",
-      "dateZh": "2020 年入学",
-      "detail": {
-        "en": "Master’s–Ph.D. track · Advisor: Prof. Xi Zhang",
-        "zh": "导师：张熙教授"
-      }
+      "detail": "Master’s–Ph.D. track · Advisor: Prof. Xi Zhang"
     },
     {
-      "institution": {
-        "en": "Beijing University of Posts and Telecommunications",
-        "zh": "北京邮电大学"
-      },
-      "degree": {
-        "en": "B.Eng. in Network Engineering",
-        "zh": "网络工程 · 工学学士"
-      },
+      "institution": "Beijing University of Posts and Telecommunications",
+      "degree": "B.Eng. in Network Engineering",
       "date": "2016 – 2020",
-      "detail": {
-        "en": "School of Computer Science",
-        "zh": "计算机学院"
-      }
+      "detail": "School of Computer Science"
     }
   ],
   "honors": [
     {
       "year": "2025",
-      "title": {
-        "en": "National Scholarship for Doctoral Students",
-        "zh": "博士研究生国家奖学金"
-      }
+      "title": "National Scholarship for Doctoral Students"
     },
     {
       "year": "2025",
-      "title": {
-        "en": "First-class Doctoral Scholarship, BUPT",
-        "zh": "北京邮电大学博士研究生一等奖学金"
-      }
+      "title": "First-class Doctoral Scholarship, BUPT"
     }
   ]
 }
