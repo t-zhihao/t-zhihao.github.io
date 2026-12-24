@@ -9,6 +9,10 @@ const scriptVersion = createHash('sha256').update(await readFile(path.join(root,
 const styleVersion = createHash('sha256').update(await readFile(path.join(root, 'assets/homepage/site.css'))).digest('hex').slice(0, 12);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 const text = esc;
+const selected = profile.publications.filter(paper => paper.selected !== false);
+const monthYear = (date, month = 'short') => new Date(date).toLocaleDateString('en-US', {month, year: 'numeric', timeZone: 'UTC'});
+const updated = `Updated ${monthYear(profile.updated, 'long')}`;
+const affiliation = `I am affiliated with ${profile.affiliations.join(' and ')}`;
 const arrow = '<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>';
 const icon = name => {
   const paths = {
@@ -25,11 +29,13 @@ function external(url, label, className = '') {
   return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"${className ? ` class="${className}"` : ''}>${label}</a>`;
 }
 function bibtex(paper) {
-  const journal = ['IEEE TMI', 'CMIG'].includes(paper.venue);
+  const journal = ['IEEE TMI', 'CMIG', 'IEEE IoT J.', 'NCAA'].includes(paper.venue);
   const fields = {
     title: `{${paper.title}}`,
     author: paper.authors.map(name => { const parts = name.split(' '); return `${parts.pop()}, ${parts.join(' ')}`; }).join(' and '),
-    [journal ? 'journal' : 'booktitle']: paper.venue_full,
+    ...(paper.arxiv_id
+      ? {eprint: paper.arxiv_id, archivePrefix: 'arXiv'}
+      : {[journal ? 'journal' : 'booktitle']: paper.venue_full}),
     year: paper.year,
     ...(paper.volume ? {volume: paper.volume} : {}),
     ...(paper.issue ? {number: paper.issue} : {}),
@@ -38,7 +44,7 @@ function bibtex(paper) {
     ...(paper.doi ? {doi: paper.doi} : {}),
     url: paper.paper_url
   };
-  return `@${journal ? 'article' : 'inproceedings'}{${paper.id},\n${Object.entries(fields).map(([key, value]) => `  ${key} = {${value}}`).join(',\n')}\n}`;
+  return `@${paper.arxiv_id ? 'misc' : journal ? 'article' : 'inproceedings'}{${paper.id},\n${Object.entries(fields).map(([key, value]) => `  ${key} = {${value}}`).join(',\n')}\n}`;
 }
 function authors(paper) {
   return paper.authors.map(name => `${name === profile.name ? `<strong>${esc(name)}</strong>` : esc(name)}${paper.equal_contribution_authors?.includes(name) ? '<sup>*</sup>' : ''}${paper.corresponding_authors?.includes(name) ? '<sup>†</sup>' : ''}`).join(', ');
@@ -63,14 +69,16 @@ const authorLegend = () => `<p class="author-legend">${text('Roles refer to Zhih
 function publication(paper, compact = false) {
   const citationId = `citation-${paper.id}`;
   return `<li class="publication" data-category="${esc(paper.category)}" id="${esc(paper.id)}">
-    <div class="venue">${esc(paper.venue)}<span class="venue-year">${paper.year}</span></div>
+    <div class="venue">${paper.arxiv_id
+      ? `arXiv Preprint<time class="venue-year preprint-date" datetime="${esc(paper.submitted)}">${monthYear(paper.submitted)}</time>`
+      : `<span title="${esc(paper.venue_full)}">${esc(paper.venue)}</span><span class="venue-year">${paper.year}</span>`}</div>
     <div class="publication-body">
       <h3>${external(paper.paper_url, esc(paper.title))}</h3>
       ${authorRole(paper)}
       <p class="authors">${authors(paper)}</p>
       ${compact ? '' : `<p class="paper-summary">${text(paper.description)}</p>
       <div class="paper-links">
-        ${external(paper.paper_url, text('Paper'))}
+        ${external(paper.paper_url, paper.arxiv_id ? 'arXiv' : 'Paper')}
         ${paper.pdf_url ? external(paper.pdf_url, 'PDF') : ''}
         ${paper.code_url ? external(paper.code_url, text('Code')) : ''}
         <button type="button" data-toggle-citation aria-expanded="false" aria-controls="${citationId}">BibTeX</button>
@@ -90,20 +98,26 @@ const timeline = (items, education = false) => `<div class="timeline">${items.ma
   <p class="detail">${text(education ? item.detail : item.description)}</p>
 </div>`).join('\n')}</div>`;
 const honors = `<ul class="honors">${profile.honors.map(honor => `<li>${honor.year ? `<time>${esc(honor.year)}</time>` : ''}<span>${text(honor.title)}</span></li>`).join('')}</ul>`;
-const description = 'Zhihao Tang — research in trustworthy multimodal AI, computational pathology, generative medical imaging, and reliable language models.';
+const news = profile.news.map(item => {
+  const paper = profile.publications.find(paper => paper.id === item.paper);
+  if (!paper) throw new Error(`Unknown publication in news: ${item.paper}`);
+  return `<li><time datetime="${esc(item.date)}">${monthYear(item.date)}</time><span>${external(paper.paper_url, text(item.label))}${text(item.text)}</span></li>`;
+}).join('\n');
+const description = `${profile.name} · ${profile.focus}. ${profile.bio[0].split('. ')[0]}.`;
 function head(cv = false) {
   const canonical = `${profile.siteUrl}${cv ? '/cv.html' : '/'}`;
-  const person = {'@context':'https://schema.org', '@type':'Person', name:profile.name, alternateName:profile.nameZh, url:profile.siteUrl, image:`${profile.siteUrl}/assets/homepage/portrait.jpg`, email:`mailto:${profile.email}`, sameAs:[profile.scholar, profile.github, profile.linkedin], knowsAbout:['Trustworthy artificial intelligence', 'Computational pathology', 'Medical image analysis', 'Large language models']};
+  const title = cv ? `Academic CV · ${profile.name}` : `${profile.name} · ${profile.focus}`;
+  const person = {'@context':'https://schema.org', '@type':'Person', name:profile.name, alternateName:profile.nameZh, url:profile.siteUrl, image:`${profile.siteUrl}/assets/homepage/portrait.jpg`, email:`mailto:${profile.email}`, sameAs:[profile.scholar, profile.github, profile.linkedin], affiliation:profile.affiliations.map(name => ({'@type':'Organization', name})), knowsAbout:[profile.focus, 'Computational pathology', 'Medical image analysis', 'Large language models']};
   return `<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${cv ? 'Academic CV' : 'Zhihao Tang'} · ${cv ? 'Zhihao Tang' : 'Trustworthy Multimodal AI'}</title>
+  <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="theme-color" content="#fcfbf8">
   <meta name="author" content="Zhihao Tang">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Zhihao Tang · Trustworthy Multimodal AI">
+  <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${profile.siteUrl}/assets/homepage/portrait.jpg">
@@ -124,7 +138,7 @@ const html = `<!doctype html>
       <a class="wordmark" href="/" aria-label="Zhihao Tang home">Zhihao Tang<span>.</span></a>
       <div class="header-right">
         <nav class="navigation" aria-label="Main navigation">
-          <a href="#about">${text('About')}</a><a href="#publications">${text('Publications')}</a><a href="#experience">${text('Experience')}</a>
+          <a href="#about">${text('About')}</a><a href="#news">News</a><a href="#publications">${text('Publications')}</a><a href="#experience">${text('Experience')}</a>
         </nav>
       </div>
     </div>
@@ -143,14 +157,18 @@ const html = `<!doctype html>
         ${external(profile.linkedin, `${icon('linkedin')}LinkedIn`)}
         <a class="cv-link" href="/cv.html">${icon('document')}${text('Curriculum vitae')}${arrow}</a>
       </div>
-      <p class="profile-note">${text('Reliable models. Meaningful applications.')}</p>
+      <p class="profile-note">${text('What evidence would change the diagnosis?')}</p>
     </aside>
     <main id="main">
       <section class="section intro" id="about" aria-labelledby="about-heading">
         <p class="eyebrow">${text('Research / About')}</p>
-        <h2 id="about-heading">Towards <em>trustworthy</em><br>multimodal intelligence.</h2>
-        <div class="bio">${profile.bio.map(paragraph => `<p>${text(paragraph)}</p>`).join('')}</div>
+        <h2 id="about-heading">Trustworthy &amp; <em>verifiable</em><br>medical AI.</h2>
+        <div class="bio"><p>${text(affiliation)}</p>${profile.bio.map(paragraph => `<p>${text(paragraph)}</p>`).join('')}</div>
         <ul class="research-list">${profile.research.map(area => `<li><h3>${text(area.title)}</h3><p>${text(area.description)}</p></li>`).join('')}</ul>
+      </section>
+      <section class="section" id="news" aria-labelledby="news-heading">
+        <div class="section-heading"><h2 id="news-heading">News</h2></div>
+        <ul class="honors news">${news}</ul>
       </section>
       <section class="section" id="publications" aria-labelledby="publications-heading">
         <div class="section-heading"><h2 id="publications-heading">${text('Selected publications')}</h2>${external(profile.scholar, `${text('Google Scholar')}${arrow}`, 'text-link')}</div>
@@ -160,9 +178,9 @@ const html = `<!doctype html>
             <button class="filter" type="button" data-filter="language" aria-pressed="false">${text('Language models')}</button>
             <button class="filter" type="button" data-filter="medical" aria-pressed="false">${text('Medical AI')}</button>
           </div>
-          <span class="publication-count"><span data-publication-count>${profile.publications.length}</span> ${text('papers')}</span>
+          <span class="publication-count"><span data-publication-count>${selected.length}</span> ${text('papers')}</span>
         </div>
-        <ol class="publication-list">${profile.publications.map(paper => publication(paper)).join('\n')}</ol>
+        <ol class="publication-list">${selected.map(paper => publication(paper)).join('\n')}</ol>
         ${authorLegend()}
       </section>
       <section class="section" id="experience" aria-labelledby="experience-heading">
@@ -184,7 +202,7 @@ const html = `<!doctype html>
       </section>
     </main>
   </div>
-  <footer class="site-footer"><div class="shell footer-inner"><span>© ${profile.updated.slice(0, 4)} ${esc(profile.name)}</span><span>${text('Updated September 2026')} &nbsp; · &nbsp; ${external(`${profile.github}/t-zhihao.github.io`, text('Source on GitHub'))}</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>© ${profile.updated.slice(0, 4)} ${esc(profile.name)}</span><span>${text(updated)} &nbsp; · &nbsp; ${external(`${profile.github}/t-zhihao.github.io`, text('Source on GitHub'))}</span></div></footer>
   <div class="live-message" id="live-message" role="status" aria-live="polite"></div>
 </body>
 </html>
@@ -196,12 +214,14 @@ const cv = `<!doctype html>
   <main class="cv-page">
     <nav class="cv-actions" aria-label="CV actions"><a href="/">← ${text('Back to homepage')}</a><button type="button" data-print>${text('Print / Save PDF')}</button></nav>
     <h1>${esc(profile.name)}<span class="cv-name-secondary" lang="zh-CN">${esc(profile.nameZh)}</span></h1>
+    <div class="cv-affiliation">${text(profile.affiliations.join(' · '))}</div>
     <div class="cv-contact"><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> &nbsp; · &nbsp; <a href="${profile.siteUrl}">t-zhihao.github.io</a> &nbsp; · &nbsp; ${external(profile.scholar, 'Google Scholar')}</div>
     <section><h2>${text('Research interests')}</h2><div class="bio"><p>${text(profile.bio[0])}</p></div></section>
     <section><h2>${text('Education')}</h2>${timeline(profile.education, true)}</section>
     <section><h2>${text('Research experience')}</h2>${timeline(profile.experience)}</section>
-    <section class="cv-publications"><h2>${text('Selected publications')}</h2><ol class="publication-list">${profile.publications.map(paper => publication(paper, true)).join('\n')}</ol>${authorLegend()}</section>
+    <section class="cv-publications"><h2>Publications and preprints</h2><ol class="publication-list">${profile.publications.map(paper => publication(paper, true)).join('\n')}</ol>${authorLegend()}</section>
     <section><h2>${text('Selected honors')}</h2>${honors}</section>
+    <footer class="cv-updated">${text(updated)}</footer>
   </main>
 </body></html>
 `;
@@ -209,7 +229,7 @@ if (!profile.publications.length) throw new Error('Add verified publications bef
 if (new Set(profile.publications.map(paper => paper.id)).size !== profile.publications.length) throw new Error('Publication IDs must be unique.');
 await writeFile(path.join(root, 'index.html'), html.replace(/[\t ]+$/gm, ''));
 await writeFile(path.join(root, 'cv.html'), cv.replace(/[\t ]+$/gm, ''));
-console.log(`Built homepage and CV with ${profile.publications.length} verified publications.`);
+console.log(`Built homepage with ${selected.length} selected papers and CV with ${profile.publications.length} papers.`);
 const redirects = [
   ['_pages/about.md', 'About', '/about/', '/', ['/about.html']],
   ['_pages/publications.html', 'Publications', '/publications/', '/#publications', []],

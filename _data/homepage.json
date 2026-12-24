@@ -6,30 +6,122 @@
   "scholar": "https://scholar.google.com/citations?user=B_juCo4AAAAJ",
   "github": "https://github.com/t-zhihao",
   "linkedin": "https://www.linkedin.com/in/zh-tang",
-  "updated": "2026-09-16",
-  "focus": "Trustworthy multimodal AI",
+  "updated": "2026-12-24",
+  "focus": "Trustworthy & Verifiable Medical AI",
+  "affiliations": [
+    "Tsinghua University",
+    "JD Health International Inc."
+  ],
   "bio": [
-    "I study how to make multimodal AI more reliable in complex medical settings. My work connects computational pathology, generative medical imaging, and the evaluation and alignment of large language models.",
-    "My doctoral research at Beijing University of Posts and Telecommunications (BUPT), advised by Prof. Xi Zhang, focuses on trustworthy analysis of digital pathology images. I also have research experience at ByteDance, the Beijing Academy of Artificial Intelligence (BAAI), and JD.com."
+    "I study how medical AI agents can verify diagnostic evidence and check treatment plans against clinical guidelines. My work builds on computational pathology, generative medical imaging, and research on hallucination detection and alignment in large language models.",
+    "At Beijing University of Posts and Telecommunications (BUPT), I studied trustworthy digital pathology analysis under the supervision of Prof. Xi Zhang. I also conducted research at ByteDance, the Beijing Academy of Artificial Intelligence (BAAI), and JD.com."
   ],
   "research": [
     {
-      "id": "reliability",
-      "title": "Reliable language models",
-      "description": "Understanding hallucinations and improving reasoning through evaluation and reinforcement learning."
+      "id": "formal",
+      "title": "Formal medical verification",
+      "description": "I build safety world models that turn clinical guidelines into rules for checking proposed treatments."
     },
     {
-      "id": "generation",
-      "title": "Generative medical AI",
-      "description": "Using diffusion models and language guidance to model medical images and disease progression."
+      "id": "verification",
+      "title": "Active multimodal verification",
+      "description": "I study when a model should ask for more evidence if a patient’s history conflicts with an image or report."
     },
     {
-      "id": "pathology",
-      "title": "Computational pathology",
-      "description": "Learning from whole slide images with an emphasis on uncertainty, interpretability, and uneven slide data."
+      "id": "agents",
+      "title": "Reliable medical agents",
+      "description": "I study how agents can revise decisions as evidence arrives and defer decisions when key facts are missing."
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12",
+      "paper": "medlean-2026",
+      "label": "MedLean",
+      "text": " is on arXiv. We use Lean 4 to check oncology care plans against guidelines."
+    },
+    {
+      "date": "2026-11",
+      "paper": "medfork-2026",
+      "label": "MedFork",
+      "text": " is on arXiv. We propose a test of when models ask for clinical evidence."
+    },
+    {
+      "date": "2026-07",
+      "paper": "gtpo-2026",
+      "label": "GTPO and GRPO-S",
+      "text": " was selected for a poster presentation at ICML 2026."
+    },
+    {
+      "date": "2026-06",
+      "paper": "mci-diff-2026",
+      "label": "MCI-Diff",
+      "text": " appeared in the CVPR 2026 proceedings."
+    },
+    {
+      "date": "2026-05",
+      "paper": "halludet-2026",
+      "label": "HalluDet",
+      "text": " was selected for an oral presentation at ICASSP 2026."
     }
   ],
   "publications": [
+    {
+      "id": "medlean-2026",
+      "title": "MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs",
+      "authors": [
+        "Zhihao Tang",
+        "Chao Li",
+        "Jun Zhao"
+      ],
+      "corresponding_authors": [
+        "Zhihao Tang"
+      ],
+      "authorship_source": "https://arxiv.org/html/2612.06157v1",
+      "year": 2026,
+      "venue": "arXiv",
+      "arxiv_id": "2612.06157",
+      "submitted": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.06157",
+      "pdf_url": "https://arxiv.org/pdf/2612.06157",
+      "code_url": null,
+      "sources": [
+        "https://arxiv.org/abs/2612.06157",
+        "https://arxiv.org/html/2612.06157v1"
+      ],
+      "category": "medical",
+      "description": "Encodes oncology guidelines in Lean 4 to flag contraindicated treatments and missing steps in model-generated care plans."
+    },
+    {
+      "id": "medfork-2026",
+      "title": "MedFork: A Protocol for Evaluating Active Multimodal Verification in Clinical Consultations",
+      "authors": [
+        "Zhihao Tang",
+        "Yunsong Liu",
+        "Chao Li",
+        "Xuyang Cao",
+        "Jintao Fei",
+        "Jun Zhao"
+      ],
+      "corresponding_authors": [
+        "Zhihao Tang"
+      ],
+      "authorship_source": "https://arxiv.org/html/2611.40701v2",
+      "year": 2026,
+      "venue": "arXiv",
+      "arxiv_id": "2611.40701",
+      "submitted": "2026-11-30",
+      "revised": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2611.40701",
+      "pdf_url": "https://arxiv.org/pdf/2611.40701",
+      "code_url": null,
+      "sources": [
+        "https://arxiv.org/abs/2611.40701",
+        "https://arxiv.org/html/2611.40701v2"
+      ],
+      "category": "medical",
+      "description": "Defines a protocol for testing whether a model requests and uses evidence to resolve an unreliable history item or report field before diagnosis."
+    },
     {
       "id": "gtpo-2026",
       "corresponding_authors": [
@@ -120,6 +212,33 @@
       "description": "Connects internal model states with structured reasoning consistency to detect hallucinations."
     },
     {
+      "id": "deepfake-2026",
+      "selected": false,
+      "title": "Quality-Agnostic Deepfake Detection With Saliency-Guided Restoration and Adaptive Fusion",
+      "authors": [
+        "Xiaotian Si",
+        "Linghui Li",
+        "Zhihao Tang",
+        "Bingyu Li",
+        "Liwei Zhang",
+        "Kaiguo Yuan",
+        "Hong Liu",
+        "Qi Tian"
+      ],
+      "year": 2026,
+      "venue": "IEEE IoT J.",
+      "venue_full": "IEEE Internet of Things Journal",
+      "volume": "13",
+      "issue": "7",
+      "pages": "12837-12850",
+      "doi": "10.1109/JIOT.2026.3653480",
+      "paper_url": "https://doi.org/10.1109/JIOT.2026.3653480",
+      "sources": [
+        "https://api.crossref.org/works/10.1109/JIOT.2026.3653480"
+      ],
+      "category": "vision"
+    },
+    {
       "id": "pathokd-2025",
       "first_student_author": "Zhihao Tang",
       "authorship_note": "First student author, confirmed by Zhihao Tang on 2026-09-16; the published author order is preserved.",
@@ -207,6 +326,31 @@
       "description": "Models cells and their tissue context, with uncertainty estimates for pathology-based survival prediction."
     },
     {
+      "id": "rumor-2024",
+      "selected": false,
+      "title": "Predicting rumor veracity on social media with cross-channel interaction of multi-task",
+      "authors": [
+        "Yudong Liu",
+        "Xiaoyu Yang",
+        "Xi Zhang",
+        "Zhihao Tang",
+        "Zongyi Chen",
+        "Liwen Zheng"
+      ],
+      "year": 2024,
+      "venue": "NCAA",
+      "venue_full": "Neural Computing and Applications",
+      "volume": "36",
+      "issue": "15",
+      "pages": "8681-8692",
+      "doi": "10.1007/s00521-024-09519-y",
+      "paper_url": "https://doi.org/10.1007/s00521-024-09519-y",
+      "sources": [
+        "https://api.crossref.org/works/10.1007/s00521-024-09519-y"
+      ],
+      "category": "social"
+    },
+    {
       "id": "esaut-2023",
       "title": "Explainable survival analysis with uncertainty using convolution-involved vision transformer",
       "authors": [
@@ -242,6 +386,57 @@
       "category": "medical",
       "description": "Combines visual explanations and uncertainty estimation for interpretable survival prediction.",
       "author_role_label": "First author"
+    },
+    {
+      "id": "rumor-2022",
+      "selected": false,
+      "title": "Predicting Rumor Veracity on Social Media with Graph Structured Multi-task Learning",
+      "authors": [
+        "Yudong Liu",
+        "Xiaoyu Yang",
+        "Xi Zhang",
+        "Zhihao Tang",
+        "Zongyi Chen",
+        "Liwen Zheng"
+      ],
+      "year": 2022,
+      "venue": "DASFAA",
+      "venue_full": "Database Systems for Advanced Applications",
+      "pages": "230-237",
+      "doi": "10.1007/978-3-031-00129-1_16",
+      "paper_url": "https://doi.org/10.1007/978-3-031-00129-1_16",
+      "sources": [
+        "https://api.crossref.org/works/10.1007/978-3-031-00129-1_16"
+      ],
+      "category": "social"
+    },
+    {
+      "id": "survival-2022",
+      "selected": false,
+      "title": "Explainable Survival Analysis with Convolution-Involved Vision Transformer",
+      "authors": [
+        "Yifan Shen",
+        "Li Liu",
+        "Zhihao Tang",
+        "Zongyi Chen",
+        "Guixiang Ma",
+        "Jiyan Dong",
+        "Xi Zhang",
+        "Lin Yang",
+        "Qingfeng Zheng"
+      ],
+      "year": 2022,
+      "venue": "AAAI",
+      "venue_full": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "volume": "36",
+      "issue": "2",
+      "pages": "2207-2215",
+      "doi": "10.1609/aaai.v36i2.20118",
+      "paper_url": "https://doi.org/10.1609/aaai.v36i2.20118",
+      "sources": [
+        "https://api.crossref.org/works/10.1609/aaai.v36i2.20118"
+      ],
+      "category": "medical"
     }
   ],
   "experience": [
@@ -273,9 +468,15 @@
   "education": [
     {
       "institution": "Beijing University of Posts and Telecommunications",
-      "degree": "Graduate research · Cyberspace Security",
-      "date": "Entered 2020",
-      "detail": "Master’s–Ph.D. track · Advisor: Prof. Xi Zhang"
+      "degree": "Doctoral research in Cyberspace Security · Advisor: Prof. Xi Zhang",
+      "date": "Entered Sep 2022",
+      "detail": "Dissertation: Towards Trustworthy Digital Pathology Analysis under Complex Data Characteristics"
+    },
+    {
+      "institution": "Beijing University of Posts and Telecommunications",
+      "degree": "Master’s studies in Electronic Information",
+      "date": "Sep 2020 – Jul 2022",
+      "detail": "Master’s–Ph.D. track"
     },
     {
       "institution": "Beijing University of Posts and Telecommunications",

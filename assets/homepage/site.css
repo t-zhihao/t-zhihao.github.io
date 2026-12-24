@@ -40,7 +40,7 @@ html:not(.enhanced) :is(.publication-tools, [data-toggle-citation], [data-print]
 .portrait { display: block; width: 198px; height: 224px; object-fit: cover; object-position: center 30%; border-radius: 3px; background: #fff; }
 .profile h1 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.2; letter-spacing: -1.1px; margin: 26px 0 5px; }
 .name-zh { font-size: 18px; color: var(--muted); letter-spacing: 3px; margin: 0 0 20px; }
-.profile-focus { max-width: 205px; font-size: 13px; color: var(--accent); font-weight: 500; line-height: 1.65; margin: 0; }
+.profile-focus { text-wrap: balance; max-width: 205px; font-size: 13px; color: var(--accent); font-weight: 500; line-height: 1.65; margin: 0; }
 .profile-place { color: var(--muted); font-size: 12px; margin: 6px 0 25px; }
 .profile-links { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
 .profile-links a { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; text-decoration: none; }
@@ -99,6 +99,13 @@ main { min-width: 0; }
 .honors li { display: grid; grid-template-columns: 4ch minmax(0, 1fr); gap: 23px; font-size: 12px; }
 .honors li > span { grid-column: 2; }
 .honors time { color: var(--muted); font-family: var(--serif); }
+.news { gap: 8px; }
+.news li { grid-template-columns: 65px minmax(0, 1fr); gap: 12px; }
+.news a { text-decoration: none; font-weight: 600; }
+.news a:hover { text-decoration: underline; }
+.venue .preprint-date { font-size: 14px; white-space: nowrap; }
+.cv-affiliation { text-wrap: balance; color: var(--accent); font-size: 13px; }
+.cv-updated { margin-top: 25px; color: var(--muted); font-size: 10px; }
 .contact { border-bottom: 0; margin-bottom: 0; padding-bottom: 50px; }
 .contact p { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
 .contact-email { font-family: var(--serif); font-size: 21px; text-decoration-thickness: 1px; }
@@ -139,9 +146,10 @@ main { min-width: 0; }
   .header-inner { min-height: 70px; gap: 12px; }
   .header-right { gap: 10px; }
   .wordmark { font-size: 19px; }
-  .navigation { gap: 15px; }
+  .navigation { gap: 12px; }
   .navigation a { font-size: 11px; }
   .navigation a:last-child { display: none; }
+  .venue .preprint-date { font-size: 12px; }
   .page-grid { display: block; padding-top: 34px; }
   .profile { position: static; display: grid; grid-template-columns: minmax(0, 1fr) 112px; column-gap: 20px; padding-bottom: 33px; margin-bottom: 34px; border-bottom: 1px solid var(--line); }
   .portrait { grid-column: 2; grid-row: 1 / 6; width: 112px; height: 140px; align-self: start; }
