@@ -2,19 +2,24 @@
   "name": "Zhihao Tang",
   "nameZh": "唐志豪",
   "siteUrl": "https://t-zhihao.github.io",
-  "email": "zhihao.tang@163.com",
+  "email": "tzh@mail.tsinghua.edu.cn",
   "scholar": "https://scholar.google.com/citations?user=B_juCo4AAAAJ",
   "github": "https://github.com/t-zhihao",
   "linkedin": "https://www.linkedin.com/in/zh-tang",
   "updated": "2026-12-24",
   "focus": "Trustworthy & Verifiable Medical AI",
+  "jobTitles": [
+    "Postdoctoral Fellow",
+    "Researcher"
+  ],
   "affiliations": [
-    "Tsinghua University",
+    "Department of Electronic Engineering, Tsinghua University",
     "JD Health International Inc."
   ],
   "bio": [
+    "I am a Postdoctoral Fellow in the Department of Electronic Engineering at Tsinghua University and a Researcher at JD Health International Inc. (JD.com TGT Talent Program).",
     "I study how medical AI agents can verify diagnostic evidence and check treatment plans against clinical guidelines. My work builds on computational pathology, generative medical imaging, and research on hallucination detection and alignment in large language models.",
-    "At Beijing University of Posts and Telecommunications (BUPT), I studied trustworthy digital pathology analysis under the supervision of Prof. Xi Zhang. I also conducted research at ByteDance, the Beijing Academy of Artificial Intelligence (BAAI), and JD.com."
+    "I earned my Ph.D. at Beijing University of Posts and Telecommunications (BUPT), where I worked on trustworthy digital pathology analysis under the supervision of Prof. Xi Zhang. I previously conducted research at ByteDance and the Beijing Academy of Artificial Intelligence (BAAI)."
   ],
   "research": [
     {
@@ -441,10 +446,16 @@
   ],
   "experience": [
     {
-      "organization": "JD.com",
-      "role": "Research internship · TGT Talent Program",
-      "date": "2026",
-      "description": "Reliability evaluation and safety of multimodal medical models."
+      "organization": "Tsinghua University",
+      "role": "Postdoctoral Fellow · Department of Electronic Engineering",
+      "date": "2026 – Present",
+      "description": "Formal medical verification, active multimodal clinical verification, and reliable medical AI agents."
+    },
+    {
+      "organization": "JD Health International Inc. (JD.com)",
+      "role": "Researcher · TGT Talent Program",
+      "date": "2026 – Present",
+      "description": "Safety world models, reliability evaluation, and trustworthy multimodal medical AI."
     },
     {
       "organization": "Beijing Academy of Artificial Intelligence",
@@ -468,15 +479,9 @@
   "education": [
     {
       "institution": "Beijing University of Posts and Telecommunications",
-      "degree": "Doctoral research in Cyberspace Security · Advisor: Prof. Xi Zhang",
-      "date": "Entered Sep 2022",
-      "detail": "Dissertation: Towards Trustworthy Digital Pathology Analysis under Complex Data Characteristics"
-    },
-    {
-      "institution": "Beijing University of Posts and Telecommunications",
-      "degree": "Master’s studies in Electronic Information",
-      "date": "Sep 2020 – Jul 2022",
-      "detail": "Master’s–Ph.D. track"
+      "degree": "Ph.D. in Cyberspace Security · Advisor: Prof. Xi Zhang",
+      "date": "2020 – 2026",
+      "detail": "Master’s–Ph.D. track · Dissertation: Towards Trustworthy Digital Pathology Analysis under Complex Data Characteristics"
     },
     {
       "institution": "Beijing University of Posts and Telecommunications",
